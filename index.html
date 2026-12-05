@@ -1,0 +1,327 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khaled Shahien Portfolio</title>
+<meta name="description" content="Khaled Shahien, Flutter developer building Android and iOS apps with Firebase, REST APIs, BLoC and full Arabic/English RTL support.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://khaled-shahien.github.io/">
+<meta property="og:title" content="Khaled Shahien | Flutter Developer">
+<meta property="og:description" content="Android and iOS apps with Flutter, Firebase and full Arabic/English RTL. Live on Google Play.">
+<meta property="og:image" content="https://khaled-shahien.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/sakina-icon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a developer's showroom, confident and clean
+   IDEA a device shelf: the real apps standing side by side, as on a demo table at a release day
+   PICTURE a row of phone frames holding real screenshots of Sakina and Masrofy, standing on one shelf line
+   COLOUR ice #dff1f7 ground, ink #06222e, hot pink #ff2e7e accent; night #06222e
+   TYPE Space Grotesk 500/700 display + Inter text
+   LAYOUT title and facts across the top, the phone shelf full width beneath; phones scroll sideways on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06222e);--ice:light-dark(#dff1f7,#0b2f3d);--ink:light-dark(#06222e,#e6f4f8);--soft:light-dark(#3d5866,#a9c5cf);--line:light-dark(#c9e2ea,#1c4757);--pink:#ff2e7e;--pinkink:light-dark(#d1135e,#ff6fa6);--card:light-dark(#ffffff,#0a2a37);--deep:#06222e}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
+h3{font-size:22px;line-height:1.2}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lede{color:var(--soft);max-width:62ch;font-size:17px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--ice) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{font-family:"Space Grotesk";font-weight:700;font-size:19px;text-decoration:none}
+.brand b{color:var(--pinkink)}
+.links{display:flex;gap:4px;flex-wrap:wrap;overflow-x:auto}
+.links a{flex:none;text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:10px}
+.links a:hover,.links a:focus-visible{background:var(--bg)}
+/* hero */
+.hero{background:linear-gradient(to top,var(--deep) 56px,var(--ice) 56px);padding-bottom:0}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(40px,6.4vw,76px)}
+.role{font-family:"Space Grotesk";font-size:clamp(20px,2.4vw,26px);font-weight:500;margin:14px 0 14px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);font-size:16px;cursor:pointer;background:transparent;color:var(--ink);font-family:inherit}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.links a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.facts div{background:var(--bg);padding:16px 18px}
+.facts b{display:block;font-family:"Space Grotesk";font-size:clamp(28px,3.4vw,38px);line-height:1.1}
+.facts span{font-size:14px;color:var(--soft)}
+.shelf{display:flex;gap:clamp(14px,2.2vw,30px);justify-content:center;align-items:flex-end;margin-top:clamp(36px,5vw,64px);padding:0 4px;position:relative}
+.phone{position:relative;z-index:1;flex:0 1 230px;background:#0c1418;border-radius:34px;padding:9px;box-shadow:0 2px 0 #2b3a40 inset,0 18px 30px -14px rgba(6,34,46,.55);margin-bottom:22px}
+.phone img{border-radius:26px;aspect-ratio:9/16;object-fit:cover;width:100%}
+.phone.tall{flex-basis:260px;margin-bottom:30px}
+.phone figcaption{position:absolute;left:50%;bottom:-44px;transform:translateX(-50%);white-space:nowrap;color:#dff1f7;font-size:13px;font-weight:500}
+/* featured */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(32px,4vw,56px);border-top:1px solid var(--line)}
+.feat:first-of-type{border-top:0}
+.feat.flip .shots{order:2}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--ice);border-radius:28px;padding:clamp(16px,3vw,32px)}
+.shots img{border-radius:20px;border:6px solid #0c1418;aspect-ratio:9/16;object-fit:cover;width:100%}
+.shots img:nth-child(2){transform:translateY(28px)}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.head img{width:56px;height:56px;border-radius:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--pink);color:#fff;margin-bottom:10px}
+.tag.ok{background:var(--ink);color:var(--bg)}
+ul.pts{padding-left:20px;margin:10px 0 16px}
+ul.pts li{margin-bottom:6px}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px;padding:0;list-style:none}
+.stack li{font-size:13px;font-weight:500;border:1px solid var(--line);border-radius:8px;padding:3px 9px;white-space:nowrap}
+.more{display:flex;flex-wrap:wrap;gap:10px}
+.more a{font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+/* grid of projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card>img{width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--line)}
+.card .in{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.card .gh{margin-top:14px;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px;align-self:flex-start}
+.card .kind{font-size:13px;color:var(--soft);margin-bottom:6px}
+.card p{color:var(--soft);font-size:15px}
+.card .stack{margin-top:auto;margin-bottom:0}
+.ice{background:var(--ice)}
+/* client work */
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.job{background:var(--bg);border-radius:20px;padding:24px;border:1px solid var(--line)}
+.job .who{font-size:14px;color:var(--soft);margin:6px 0 12px}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.skill h3{font-size:18px;margin-bottom:10px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.how div{border-top:3px solid var(--ink);padding-top:14px}
+.how h3{font-size:18px;margin-bottom:6px}
+.how p{color:var(--soft);font-size:15px}
+/* timeline */
+.tl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px}
+.tl ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 22px 22px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--pink)}
+.tl time{font-size:14px;color:var(--soft);white-space:nowrap}
+.tl h3{font-size:18px;margin:2px 0 4px}
+.tl p{font-size:15px;color:var(--soft);margin:0}
+.tl h4{font-family:"Space Grotesk";font-size:20px;margin:0 0 16px}
+/* contact */
+.contact{background:var(--deep);color:#e6f4f8}
+.contact h2{color:#fff;font-size:clamp(34px,5vw,56px)}
+.contact .lede{color:#a9c5cf}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:28px}
+.ch{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:16px;background:#0b2f3d;border:1px solid #1c4757;text-decoration:none;color:#e6f4f8;min-height:44px}
+.ch span{font-size:13px;color:#a9c5cf}
+.ch b{font-weight:600;overflow-wrap:anywhere}
+.ch:hover{border-color:var(--pink)}
+.copy{margin-top:8px;align-self:flex-start;background:transparent;color:#fff;border:1px solid #3d6a7a;border-radius:999px;min-height:36px;padding:0 14px;font:500 14px Inter,sans-serif;cursor:pointer}
+footer{background:var(--deep);color:#a9c5cf;font-size:14px;border-top:1px solid #1c4757;padding:22px max(5vw,16px)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.top,.feat,.tl{grid-template-columns:minmax(0,1fr)}.feat.flip .shots{order:0}.skills,.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.jobs,.skills,.how{grid-template-columns:minmax(0,1fr)}.shelf{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px;margin-left:-16px;margin-right:-16px}.phone,.phone.tall{flex:0 0 62%;scroll-snap-align:center}.links a{padding:10px 8px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Khaled<b>.</b>dev</a>
+    <div class="links">
+      <a href="#work">Work</a><a href="#clients">Clients</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Khaled Shahien</h1>
+        <p class="role">Flutter developer for Android &amp; iOS</p>
+        <p class="lede">I build clean, tested Flutter apps that are easy for the next developer to maintain: Firebase, REST APIs, offline-first storage, and Arabic/English apps with full RTL. Based in Cairo, working remotely with clients worldwide.</p>
+        <div class="cta">
+          <a class="btn main" href="#contact">Start a project</a>
+          <a class="btn" href="#work">See my apps</a>
+        </div>
+      </div>
+      <div class="facts" aria-label="Highlights">
+        <div><b>1</b><span>app live on Google Play</span></div>
+        <div><b>365</b><span>automated tests in Masrofy</span></div>
+        <div><b>2</b><span>Upwork client contracts delivered</span></div>
+        <div><b>8+</b><span>apps built in Flutter &amp; Kotlin</span></div>
+      </div>
+    </div>
+    <div class="shelf" aria-label="App screenshots">
+      <figure class="phone" style="margin-inline:0"><img src="img/sakina-quran.webp" alt="Sakina Mushaf-style Quran reader"><figcaption>Sakina · Quran reader</figcaption></figure>
+      <figure class="phone tall" style="margin-inline:0"><img src="img/sakina-home.webp" alt="Sakina home screen with next prayer and daily reading"><figcaption>Sakina · Home</figcaption></figure>
+      <figure class="phone tall" style="margin-inline:0"><img src="img/masrofy-en.webp" alt="Masrofy dashboard with total balance and accounts"><figcaption>Masrofy · Dashboard</figcaption></figure>
+      <figure class="phone" style="margin-inline:0"><img src="img/masrofy-reports.webp" alt="Masrofy spending report with donut chart"><figcaption>Masrofy · Reports</figcaption></figure>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Featured apps</h2>
+    <p class="lede">Two complete products, from the first screen to release, each with public source code.</p>
+
+    <article class="feat">
+      <div>
+        <div class="head"><img src="img/sakina-icon.webp" alt="Sakina app icon"><div><span class="tag">Live on Google Play</span><h3>Sakina: Quran, Adhkar &amp; Prayer Times</h3></div></div>
+        <p>An Arabic-first Islamic companion for daily worship, designed, built and published to Google Play by me as an individual developer.</p>
+        <ul class="pts">
+          <li>Mushaf-style Quran reader with page, continuous and verse modes, bookmarks and online recitation</li>
+          <li>Prayer times calculated fully offline on the device, for a bundled city, coordinates or GPS</li>
+          <li>Prayer and adhkar notifications that survive reboots and timezone changes</li>
+          <li>Hadith, tasbih, khatma tracking, Hijri dates, light and dark themes</li>
+        </ul>
+        <ul class="stack"><li>Flutter</li><li>Provider</li><li>go_router</li><li>Firebase Crashlytics</li><li>adhan_dart</li><li>WorkManager</li><li>just_audio</li><li>sqflite</li></ul>
+        <div class="more">
+          <a href="https://play.google.com/store/apps/details?id=io.github.khaledshahien.sakina">Get it on Google Play ↗</a>
+          <a href="https://github.com/Khaled-shahien/Quran_App">Source on GitHub ↗</a>
+        </div>
+      </div>
+      <div class="shots"><img src="img/sakina-prayer.webp" alt="Sakina prayer times screen"><img src="img/sakina-dark.webp" alt="Sakina home in dark theme"></div>
+    </article>
+
+    <article class="feat flip">
+      <div>
+        <div class="head"><img src="img/masrofy-icon.webp" alt="Masrofy app icon"><div><span class="tag ok">365 automated tests</span><h3>Masrofy: privacy-first expense tracker</h3></div></div>
+        <p>A local-first personal finance app: no account, no cloud, the data stays on the device. Built for how people in Egypt actually pay, from cash to Vodafone Cash and InstaPay.</p>
+        <ul class="pts">
+          <li>Income, expenses, transfers and debts across cash, bank and mobile-wallet accounts</li>
+          <li>Monthly budgets, bills, savings goals and spending reports with charts</li>
+          <li>Encrypted Hive storage, PIN and biometric lock, validated backups with rollback on failed restore</li>
+          <li>Excel and PDF export; Arabic and English with full RTL</li>
+          <li>Unit, widget and golden tests run on every push with GitHub Actions</li>
+        </ul>
+        <ul class="stack"><li>Flutter</li><li>BLoC / Cubit</li><li>Hive</li><li>Freezed</li><li>get_it</li><li>fl_chart</li><li>local_auth</li><li>GitHub Actions</li></ul>
+        <div class="more"><a href="https://github.com/Khaled-shahien/masrofy_app">Source on GitHub ↗</a></div>
+      </div>
+      <div class="shots"><img src="img/masrofy-dashboard.webp" alt="Masrofy dashboard in Arabic"><img src="img/masrofy-budgets.webp" alt="Masrofy monthly budgets in English"></div>
+    </article>
+  </div>
+</section>
+
+<section class="band ice">
+  <div class="wrap">
+    <h2>More projects</h2>
+    <p class="lede">Commerce, travel and utility apps covering Firebase, REST APIs, AI features and native Android.</p>
+    <div class="grid" id="more"></div>
+  </div>
+</section>
+
+<section class="band" id="clients">
+  <div class="wrap">
+    <h2>Client work on Upwork</h2>
+    <p class="lede">Real contracts for real businesses, delivered milestone by milestone with written updates and short screen-recorded demos.</p>
+    <div class="jobs">
+      <article class="job">
+        <span class="tag ok">Fixed price · 3 milestones</span>
+        <h3>Updates to an existing Flutter app</h3>
+        <p class="who">Ideas Interactive · May – Dec 2026</p>
+        <p>Worked inside a production Flutter app with a Laravel backend: paid vs. free sound behaviour, paywall timing and display, in-app messaging and Laravel admin changes, plus fixes for paywall errors.</p>
+        <ul class="stack"><li>Flutter</li><li>Laravel</li><li>Paywall</li><li>Messaging</li></ul>
+      </article>
+      <article class="job">
+        <span class="tag ok">Fixed price</span>
+        <h3>Rebuild and fix an app from an APK</h3>
+        <p class="who">Tidal Commerce LTD · Apr – May 2026</p>
+        <p>Rebuilt an Android app that drives a fitness device over Bluetooth, starting from the APK and its protocol: corrected the English translation, fixed bugs, rebranded the logo and assets, and prepared it for Google Play under the client's company.</p>
+        <ul class="stack"><li>Android</li><li>Bluetooth</li><li>Localization</li><li>Google Play</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band ice" id="skills">
+  <div class="wrap">
+    <h2>What I work with</h2>
+    <div class="skills" id="skillgrid"></div>
+    <div class="how">
+      <div><h3>Feature-first architecture</h3><p>Clean layers with BLoC or Cubit, or Provider and GetX when your project already uses them.</p></div>
+      <div><h3>Tested where it matters</h3><p>Unit, widget and golden tests for the logic that matters, running automatically in CI.</p></div>
+      <div><h3>Progress you can see</h3><p>Clear written updates and short recorded demos, so you follow along without extra meetings.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="journey">
+  <div class="wrap">
+    <h2>Experience &amp; education</h2>
+    <div class="tl">
+      <div>
+        <h4>Work</h4>
+        <ol>
+          <li><time>Apr 2026 – Present</time><h3>Freelance Flutter Developer</h3><p>Upwork, remote. Client apps, features and fixes for Android and iOS.</p></li>
+          <li><time>Jul 2024 – Present</time><h3>IT Manager</h3><p>Freecomp. IT infrastructure, systems and day-to-day technical support.</p></li>
+        </ol>
+      </div>
+      <div>
+        <h4>Learning</h4>
+        <ol>
+          <li><time>2022 – 2026</time><h3>Bachelor of Computer Science</h3><p>El-Shorouk Academy, Cairo. Graduation project: Rahhala, an AI travel companion.</p></li>
+          <li><time>Sep – Nov 2025</time><h3>Flutter Development Track</h3><p>National Telecommunication Institute (NTI), MCIT scholarship.</p></li>
+          <li><time>Nov 2025</time><h3>Mobile App Development</h3><p>Digital Egypt Youth Program certificate.</p></li>
+          <li><time>Aug – Sep 2025</time><h3>Flutter Developer Training</h3><p>Information Technology Institute (ITI).</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Have an app to build?</h2>
+    <p class="lede">Send me the details of a new app, or an existing one that needs work. I'll reply with my questions and a clear plan. Arabic or English.</p>
+    <div class="cgrid">
+      <div class="ch"><span>Email</span><b id="mail">shahienk856@gmail.com</b><a href="mailto:shahienk856@gmail.com" style="color:#fff;font-size:14px">Write an email ↗</a><button class="copy" data-copy="shahienk856@gmail.com">Copy email</button></div>
+      <div class="ch"><span>Phone &amp; WhatsApp</span><b>+20 100 143 9704</b><a href="https://wa.me/201001439704" style="color:#fff;font-size:14px">Message on WhatsApp ↗</a><button class="copy" data-copy="+201001439704">Copy number</button></div>
+      <a class="ch" href="https://www.linkedin.com/in/khaled-shahien/"><span>LinkedIn</span><b>in/khaled-shahien ↗</b></a>
+      <a class="ch" href="https://github.com/Khaled-shahien"><span>GitHub</span><b>Khaled-shahien ↗</b></a>
+      <a class="ch" href="https://www.upwork.com/freelancers/~01cd6a34a0fb62ad73"><span>Upwork</span><b>Hire me on Upwork ↗</b></a>
+      <a class="ch" href="https://play.google.com/store/apps/developer?id=Khaled+Shahien"><span>Google Play</span><b>My developer page ↗</b></a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Khaled Ahmed Mahmoud Shahien · Cairo, Egypt</span><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+{
+  const more = [
+    {i:"rahhala", k:"Graduation project", t:"Rahhala: AI travel companion for Egypt", d:"Gemini-backed trip wizard with day-by-day itineraries, search places by photo, GPS nearby places on a map, reviews and the ANIS chatbot. Arabic/English, light and dark themes.", s:["Flutter","Cubit","get_it","flutter_map","Gemini AI"], g:"https://github.com/Khaled-shahien/Rahhala_App"},
+    {i:"grocery", k:"E-commerce · RTL", t:"Grocery App (Arabic / English)", d:"Debounced search and filters, Firestore-synced cart and favorites with optimistic updates and undo, force-update and maintenance mode via Remote Config. Unit, golden, integration and Firestore rules tests with an 80% coverage gate.", s:["Flutter","BLoC","Firestore","Retrofit","Remote Config"], g:"https://github.com/Khaled-shahien/Grocery_App"},
+    {i:"shopping", k:"E-commerce", t:"Shopping App", d:"Full shopping journey: onboarding, Firebase sign-in, category and price filters, favorites saved to the account, order and profile screens. 25 unit tests and CI on every pull request.", s:["Flutter","Cubit","Firebase Auth","Firestore","go_router"], g:"https://github.com/Khaled-shahien/Shopping_App"},
+    {i:"book", k:"REST API", t:"Book App", d:"Book discovery on the Google Books API with trending lists, categories, search and resilient handling of timeouts and missing data; dev, staging and prod configs.", s:["Flutter","GetX","Dio","Firebase Auth"], g:"https://github.com/Khaled-shahien/Book_App"},
+    {i:"delivery", k:"Native Android", t:"Delivery: customer & driver app", d:"Dual-role delivery platform with order creation, real-time status, push notifications and live tracking, with Hilt and Kotlin Flow.", s:["Kotlin","Jetpack Compose","Hilt","Firebase","FCM"]},
+    {i:"zkrni", k:"Native Android", t:"Zkrni: Islamic reminders", d:"Prayer times, adhkar, Quran, hadith and audio lectures with reliable background reminders using WorkManager, AlarmManager and an audio service.", s:["Kotlin","XML","WorkManager","Services"]}
+  ];
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("more").innerHTML = more.map(p => `<article class="card"><img src="img/${esc(p.i)}.webp" alt="${esc(p.t)} screens" loading="lazy"><div class="in"><div class="kind">${esc(p.k)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><ul class="stack">${p.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${p.g?`<a class="gh" href="${esc(p.g)}">Source on GitHub ↗</a>`:""}</div></article>`).join("");
+
+  const skills = [
+    ["Mobile", ["Flutter","Dart","Kotlin","Jetpack Compose","Material 3","Responsive UI","Figma to Flutter"]],
+    ["State & architecture", ["BLoC","Cubit","Provider","GetX","get_it","Clean Architecture","MVVM"]],
+    ["Firebase", ["Auth","Cloud Firestore","Remote Config","Crashlytics","App Check","FCM","Storage"]],
+    ["APIs & data", ["REST APIs","Dio","Retrofit","Freezed","json_serializable","Hive","sqflite","Room"]],
+    ["Quality & release", ["Unit tests","Widget tests","Golden tests","GitHub Actions","Git","Google Play Console"]],
+    ["Product features", ["Arabic/English RTL","Local notifications","Offline-first","Biometric lock","PDF & Excel export","Paywalls"]]
+  ];
+  document.getElementById("skillgrid").innerHTML = skills.map(([h,l]) => `<div class="skill"><h3>${esc(h)}</h3><ul class="stack">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+
+  document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+    const old = b.textContent;
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; }
+    catch (e) { b.textContent = "Select and copy above"; }
+    setTimeout(() => { b.textContent = old; }, 1800);
+  }));
+}
+</script>
+</body>
+</html>
