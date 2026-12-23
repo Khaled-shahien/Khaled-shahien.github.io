@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -11,6 +11,7 @@
 <meta property="og:description" content="Android and iOS apps with Flutter, Firebase and full Arabic/English RTL. Live on Google Play.">
 <meta property="og:image" content="https://khaled-shahien.github.io/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://khaled-shahien.github.io/">
 <link rel="icon" href="img/sakina-icon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +23,7 @@
    COLOUR ice #dff1f7 ground, ink #06222e, hot pink #ff2e7e accent; night #06222e
    TYPE Space Grotesk 500/700 display + Inter text
    LAYOUT title and facts across the top, the phone shelf full width beneath; phones scroll sideways on a phone */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06222e);--ice:light-dark(#dff1f7,#0b2f3d);--ink:light-dark(#06222e,#e6f4f8);--soft:light-dark(#3d5866,#a9c5cf);--line:light-dark(#c9e2ea,#1c4757);--pink:#ff2e7e;--pinkink:light-dark(#d1135e,#ff6fa6);--card:light-dark(#ffffff,#0a2a37);--deep:#06222e}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06222e);--ice:light-dark(#dff1f7,#0b2f3d);--ink:light-dark(#06222e,#e6f4f8);--soft:light-dark(#3d5866,#a9c5cf);--line:light-dark(#c9e2ea,#1c4757);--pink:#ff2e7e;--pinkdeep:#d1135e;--pinkink:light-dark(#d1135e,#ff6fa6);--card:light-dark(#ffffff,#0a2a37);--deep:#06222e}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -37,6 +38,8 @@ p{margin:0 0 12px}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .lede{color:var(--soft);max-width:62ch;font-size:17px}
+.skip{position:absolute;left:16px;top:-80px;z-index:20;background:var(--deep);color:#fff;padding:12px 18px;border-radius:0 0 12px 12px;font-weight:600}
+.skip:focus{top:0}
 /* nav */
 nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--ice) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
@@ -52,7 +55,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .role{font-family:"Space Grotesk";font-size:clamp(20px,2.4vw,26px);font-weight:500;margin:14px 0 14px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);font-size:16px;cursor:pointer;background:transparent;color:var(--ink);font-family:inherit}
-.btn.main{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn.main{background:var(--pinkdeep);border-color:var(--pinkdeep);color:#fff}
 .btn:hover{transform:translateY(-1px)}
 .btn:focus-visible,.links a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -73,7 +76,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .shots img:nth-child(2){transform:translateY(28px)}
 .head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
 .head img{width:56px;height:56px;border-radius:14px}
-.tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--pink);color:#fff;margin-bottom:10px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--pinkdeep);color:#fff;margin-bottom:10px}
 .tag.ok{background:var(--ink);color:var(--bg)}
 ul.pts{padding-left:20px;margin:10px 0 16px}
 ul.pts li{margin-bottom:6px}
@@ -129,6 +132,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 </head>
 <body>
+<a class="skip" href="#work">Skip to my work</a>
 <nav aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top">Khaled<b>.</b>dev</a>
@@ -166,6 +170,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </header>
 
+<main>
 <section class="band" id="work">
   <div class="wrap">
     <h2>Featured apps</h2>
@@ -214,6 +219,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h2>More projects</h2>
     <p class="lede">Commerce, travel and utility apps covering Firebase, REST APIs, AI features and native Android.</p>
     <div class="grid" id="more"></div>
+    <noscript><p><a href="https://github.com/Khaled-shahien?tab=repositories">See all projects on GitHub</a></p></noscript>
   </div>
 </section>
 
@@ -281,8 +287,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h2>Have an app to build?</h2>
     <p class="lede">Send me the details of a new app, or an existing one that needs work. I'll reply with my questions and a clear plan. Arabic or English.</p>
     <div class="cgrid">
-      <div class="ch"><span>Email</span><b id="mail">shahienk856@gmail.com</b><a href="mailto:shahienk856@gmail.com" style="color:#fff;font-size:14px">Write an email ↗</a><button class="copy" data-copy="shahienk856@gmail.com">Copy email</button></div>
-      <div class="ch"><span>Phone &amp; WhatsApp</span><b>+20 100 143 9704</b><a href="https://wa.me/201001439704" style="color:#fff;font-size:14px">Message on WhatsApp ↗</a><button class="copy" data-copy="+201001439704">Copy number</button></div>
+      <div class="ch"><span>Email</span><b id="mail">shahienk856@gmail.com</b><a href="mailto:shahienk856@gmail.com" style="color:#fff;font-size:14px">Write an email ↗</a><button class="copy" type="button" data-copy="shahienk856@gmail.com">Copy email</button></div>
+      <div class="ch"><span>Phone &amp; WhatsApp</span><b>+20 100 143 9704</b><a href="https://wa.me/201001439704" style="color:#fff;font-size:14px">Message on WhatsApp ↗</a><button class="copy" type="button" data-copy="+201001439704">Copy number</button></div>
       <a class="ch" href="https://www.linkedin.com/in/khaled-shahien/"><span>LinkedIn</span><b>in/khaled-shahien ↗</b></a>
       <a class="ch" href="https://github.com/Khaled-shahien"><span>GitHub</span><b>Khaled-shahien ↗</b></a>
       <a class="ch" href="https://www.upwork.com/freelancers/~01cd6a34a0fb62ad73"><span>Upwork</span><b>Hire me on Upwork ↗</b></a>
@@ -290,6 +296,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </div>
 </section>
+</main>
 <footer><div class="wrap"><span>© 2026 Khaled Ahmed Mahmoud Shahien · Cairo, Egypt</span><a href="#top">Back to top ↑</a></div></footer>
 
 <script>
